@@ -33,7 +33,7 @@ functions supported by the legacy Xcat.
 ## Legacy Xcat features are not supported on the Xcat 9000
 
 1. CI-V (replaced by SB9600)
-2. Doug Hall user function outputs.
+2. Doug Hall interface.
 3. Digital squelch pot.
 4. +2.5Khz channel step
 5. High / low Tx power selection.
@@ -46,8 +46,8 @@ functions supported by the legacy Xcat.
 | Txd | 1 | out | SB9600 transmit data from Xcat|
 | Rxd | 1 | in | SB9600 receive data to Xcat |
 | Busy | 1 | in | SB9600 Busy input from X9000 to Xcat |
-| Sync Clock | 1| in |Doug Hall interface clock |
-| Sync Data | 1 | in | Doug Hall interface data |
+| Busy | 1| out | SB9600 Busy output from Xcat to open collector driver to SB9600 Busy line |
+| spare | 1 | ? | ? |
 | total | 26||
 
 
