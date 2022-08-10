@@ -23,12 +23,20 @@ functions supported by the legacy Xcat.
 | Txd | 1 | out | CI-V transmit data from Xcat|
 | Rxd | 1 | in | CI-V receive data to Xcat |
 | Mode6 | 1 | out | Mode6 out from Xcat to Syntor |
+| COS | 1 | in | COS from Syntor to Xcat<br>(Or /CE as a fallback in case we need it) |
 | Sync Clock | 1| in |Doug Hall interface clock |
 | Sync Data | 1 | in | Doug Hall interface data |
-| User function 1<br>**or**<br>COS in<br>**or**<br>Digital pot CS<br>**or**<br>PTT input| 1 | in<br>**or**<br>out |Doug Hall UF1<br>**or**<br>Carrier sense from Syntor to Xcat<br>**or**<br>Squelch pot CS from Xcat to digital pot<br>**or**<br>PTT input to Xcat (Palomar controller) |
-| User function 2<br>**or**<br>low power select<br>**or**<br>Digital pot clock | 1 | out |Doug Hall UF2<br>**or**<br>Low power select from Xcat to radio<br>**or**<br>Squelch pot clock from Xcat to digital pot |
-| User Function 3<br>**or**<br>high power select<br>**or**<br>Digital pot Data | 1 | out |Doug Hall UF3<br>**or**<br>HIgh power select from Xcat to radio<br>**or**<br>Squelch pot data from Xcat to digital pot |
+| I2C SDA | 1 | in/out | I2C expansion |
+| I2C SCL | 1 | in/out | I2C expansion |
 | total | 26||
+
+## I2C expansion
+
+The I2C expansion bus can OPTIONALLY be used to provide
+- Digital pot support for squelch or volume
+- GPIO expansion for high/low TX power selection
+- GPIO expansion for Doug Hall user function outputs
+- Things we haven't thought about yet! 
 
 ## Legacy Xcat features are not supported on the Xcat 9000
 
@@ -49,5 +57,3 @@ functions supported by the legacy Xcat.
 | Busy | 1| out | SB9600 Busy output from Xcat to open collector driver to SB9600 Busy line |
 | spare | 1 | ? | ? |
 | total | 26||
-
-
