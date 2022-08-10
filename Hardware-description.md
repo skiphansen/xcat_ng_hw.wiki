@@ -38,6 +38,39 @@ The I2C expansion bus can OPTIONALLY be used to provide
 - GPIO expansion for Doug Hall user function outputs
 - Things we haven't thought about yet! 
 
+## Raspberry Pi Pico pin assignments
+
+| Signal | Function | Pin |
+| - | - | - |
+| Txd | UART0 Tx | 1 |
+| Rxd | UART0 Rx | 2 |
+| I2C SDA | I2C1 SDA | 4 |
+| I2C SCL | I2C1 SCL | 5 |
+| D0 | GP4  | 6 |
+| D1 | GP5  | 7 |
+| D2 | GP6  | 9 |
+| D3 | GP7  | 10 |
+| D4 | GP8  | 11 |
+| D5 | GP9  | 12 |
+| D6 | GP10  | 14 |
+| D7 | GP11  | 15 |
+| A0 | GP12  | 16 |
+| A1 | GP13  | 17 |
+| A2 | GP14  | 19 |
+| A3 | GP15  | 20 |
+| A4 | GP16  | 21 |
+| A5 | GP17  | 22 |
+| A6 | GP18  | 24 |
+| A7 | GP19  | 25 |
+| A8 | GP20  | 26 |
+| A9 | GP21  | 27 |
+| Sync Clock | GP22  | 29 |
+| Sync Data | GP26 | 31 |
+| Mode6 | GP27  | 32 |
+| COS | GP28  | 34 |
+
+
+
 ## Legacy Xcat features are not supported on the Xcat 9000
 
 1. CI-V (replaced by SB9600)
