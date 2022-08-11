@@ -69,7 +69,21 @@ The I2C expansion bus can OPTIONALLY be used to provide
 | Mode6 | GP27  | 32 |
 | COS | GP28  | 34 |
 
+## Xcat NG accessory cable pin assignments
 
+| Signal | Pin | ||
+| - | -| -|-|
+| GND| 1,2 |||
+| I2C SDA | 3 | in/out | Optional for digital pots<br>**or** Doug Hall UF outputs<br>**or** ??? |
+| I2C SCL | 4 | in/out | Optional for digital pots<br>**or** Doug Hall UF outputs<br>**or** ??? |
+| CI-V_Tx | 5 | out | CI-V data from Xcat (see note 1)|
+| CI-V_Rx | 6 | in | CI-V data to Xcat (see note 1)|
+| Mode6 | 7| out | Xcat to Syntor Mode 6 |
+| COS | 8 | in | Syntor carrier detect |
+| +5V | 9,10 |||
+
+Notes:
+1. For a single wire Ci-V interface connect CI-V_Tx and CI-V_Rx together.
 
 ## Legacy Xcat features are not supported on the Xcat 9000
 
