@@ -80,7 +80,9 @@ The I2C expansion bus can OPTIONALLY be used to provide
 | CI-V_Rx | 6 | in | CI-V data to Xcat (see note 1)|
 | Mode6 | 7| out | Xcat to Syntor Mode 6 |
 | COS | 8 | in | Syntor carrier detect |
-| +5V | 9,10 |||
+| DH Clock | 9 | in | Doug Hall Clock to Xcat |
+| DH Data | 10 | in | Doug Hall Data to Xcat |
+| +5V | 11,12 |||
 
 Notes:
 1. For a single wire Ci-V interface connect CI-V_Tx and CI-V_Rx together.
