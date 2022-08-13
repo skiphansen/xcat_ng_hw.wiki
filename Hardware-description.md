@@ -94,15 +94,3 @@ Notes:
 3. Digital squelch pot.
 4. +2.5Khz channel step
 5. High / low Tx power selection.
-
-## Syntor X9000 signal usage
-| Signal | # bits | Direction from<br>the Xcat's perspective||
-|-|-|-| -|
-| Data bus | 8 | out | EEPROM Data out |
-| Address bus | 13 | in | EEPROM Address in (8k bytes) |
-| Txd | 1 | out | SB9600 transmit data from Xcat|
-| Rxd | 1 | in | SB9600 receive data to Xcat |
-| Busy | 1 | in | SB9600 Busy input from X9000 to Xcat |
-| Busy | 1| out | SB9600 Busy output from Xcat to open collector driver to SB9600 Busy line |
-| spare | 1 | ? | ? |
-| total | 26||
