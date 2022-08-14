@@ -17,7 +17,7 @@
 | Txd | UART0 Tx | 1 |
 | Rxd | UART0 Rx | 2 |
 | Busy In | GP2 | 4 |
-| Busy Out | Gp3 | 5 |
+| Busy Out | GP3 | 5 |
 | D0 | GP4  | 6 |
 | D1 | GP5  | 7 |
 | D2 | GP6  | 9 |
@@ -45,11 +45,11 @@
 
 | Signal | Pin | ||
 | - | -| -|-|
-| GND| 1,2 |||
+| Bus- | 1 | in/out | SB960 data bus |
+| n/c | 2 | ||
 | Bus+ | 3 | in/out | SB960 data bus |
-| Bus- | 4 | in/out | SB960 data bus |
-| Busy  | 5 | out | SB960 busy |
-| n/c | 6 | ||
+| Busy  | 4 | out | SB960 busy |
+| GND| 5,6 |||
 
 ## Legacy Xcat features are not supported on the Xcat 9000
 
