@@ -50,7 +50,6 @@
 | Bus- | 4 | in/out | SB960 data bus |
 | Busy  | 5 | out | SB960 busy |
 | n/c | 6 | ||
-| +5V | 7,8 |||
 
 ## Legacy Xcat features are not supported on the Xcat 9000
 
