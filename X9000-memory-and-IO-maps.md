@@ -44,21 +44,46 @@ incomplete, and of course may contain errors.
 
 ## Code Plug layout
 
-| Start | End | ||
+| Start | Bytes | ||
 | -| -|- | -|
-| 0 | 1 | Last Adr |Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
-| 2 | 3 | Checksum |Simple 16 bit checksum of plug contents of 16 bit words from 0004-end
-| 8 | 8 | NumModes | Number of active modes |
-| 9 | 9 | ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples|
-| 0x100 | | Start of Mode table |
+| 0x00 | 2 | Last Adr |Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
+| 0x02 | 2 | Checksum |Simple 16 bit checksum of plug contents of 16 bit words from 0004-end
+| 0x08 | 1 | NumModes | Number of active modes |
+| 0x09 | 1 | ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples|
+| 0x0d | 1 | BandBM | Bit mapped variable encoding the radio band (see below)|
+| 0x100 | varies| Start of Mode table |
 
 
 ## Mode table
 
-Note the 
-| Start | End | ||
+| Start | Bytes | ||
 | -| -|- | -|
-|0x00 | 0x02|   RX synthesizer programming bits|
-|0x03 | 0x05|   TX synthesizer programming bits|
-| 0x06 | 0x06 | Something PL-related |
-| 0x17  ||Last byte (when ModeTblEntryLen is 24) |
+|0x00 | 3|   RX synthesizer programming bits|
+|0x03 | 3|   TX synthesizer programming bits|
+| 0x06 | 1 | Something PL-related |
+| 0x17  |1|Last byte (when ModeTblEntryLen is 24) |
+
+## X9000 RSS version 6.00.00 RDT file layout
+
+| Start | Bytes | ||
+| -| -|- | -|
+| 0x2001 | 1 | RadioRange| Radio range (see below)|
+
+## RadioRange to BandBM
+
+| Radio Range|BandBM||
+|-|-|-|
+|0x1|0x15|29.7-50.0|
+|0x2|0x14|136-154|
+|0x3|0x14|148-172|
+|0x4|0x14|148-174|
+|0x5|0x14|150-174|
+|0x6|0x14|406-420|
+|0x7|0x14|420-430|
+|0x8|0x14|450-470|
+|0x9|0x14|470-488|
+|0xa|0x14|482-500|
+|0xb|0x14|494-512|
+|0xc|0x14|806-870|
+
+
