@@ -14,7 +14,8 @@
 | Rxd1 | 1 | in | SB9600 receive data to Xcat |
 | Busy in | 1 | in | SB9600 Busy input from X9000 to Xcat |
 | Busy out | 1| out | SB9600 Busy output from Xcat to open collector driver to SB9600 Busy line |
-| spare | 2 ||
+| PlugRd | 1 | in | EEPROM /OE and /CE active |
+| BufDirIn | 1 | out | Processor drives low when Syntor is reading the code plug |
 | total | 26||
 
 ## Raspberry Pi Pico pin assignments
@@ -45,8 +46,8 @@
 | dh_clk_in | GP21  | 27 |
 | dh_data_in | GP22  | 29 |
 | COS_in | GP26 | 31 |
-| spare1 | GP27  | 32 |
-| spare2 | GP28  | 34 |
+| PlugRd | GP27  | 32 |
+| BufDirIn | GP28  | 34 |
 
 ## Xcat 9000 accessory cable pin assignments
 
