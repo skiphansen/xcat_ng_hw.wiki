@@ -6,33 +6,33 @@ incomplete, and of course may contain errors.
 ## Overview
 
 | Start | End | Contents |
-| -|-|-|
-| 0000|0027 | MPU control registers |
-| 0028|003F | Nothing |
-| 0040|013F | MPU on-board RAM |
-| 0140|3FFF | Nothing |
-| 4000|4007 | Synthesizer registers, latch U503 (usually written thrice: once with desired bit pattern, then again with A3=STROBE, then again without A3) [write only] |
-| 4008|7FFF | Nothing |
-| 8000|BFFF | Code plug (observed: 2k: -87FF, 8k: -9FFF; presumably a 16k would be -BFFF) |
-| C000 | | Write: Audio Control Bus, latch U504 |
-| C000|CFFF | Read: Firmware EPROM |
+| --- | --- | --- |
+| 0000 | 0027 | MPU control registers |
+| 0028 | 003F | Nothing |
+| 0040 | 013F | MPU on-board RAM |
+| 0140 | 3FFF | Nothing |
+| 4000 | 4007 | Synthesizer registers, latch U503 (usually written thrice: once with desired bit pattern, then again with A3=STROBE, then again without A3) [write only] |
+| 4008 | 7FFF | Nothing |
+| 8000 | BFFF | Code plug (observed: 2k: -87FF, 8k: -9FFF; presumably a 16k would be -BFFF) |
+| C000 | C000 | Write: Audio Control Bus, latch U504 |
+| C000 | CFFF | Read: Firmware EPROM |
 
 ### Audio control bus bitmap
 
 | Bit | Mask | Function |
-| --- | -|--- |
-| 0 | 0x01|Option RX through de-emphasis filter (inverted at switch) |
-| 1 | 0x02|Option RX flat (inverted) |
-| 2 | 0x04|Option TX through splatter filter (inverted) |
-| 3 | 0x08|Option TX flat |
-| 4 | 0x10|(Audio?) Preamp /WE (active low) |
-| 5 | 0x20|Squelch LSB (controls Q203) |
-| 6 | 0x40|Squelch MSB (controls Q202) |
-| 7 | 0x80| Mic Mute (inverted) |
+| --- | --- | --- |
+| 0 | 0x01 | Option RX through de-emphasis filter (inverted at switch) |
+| 1 | 0x02 | Option RX flat (inverted) |
+| 2 | 0x04 | Option TX through splatter filter (inverted) |
+| 3 | 0x08 | Option TX flat |
+| 4 | 0x10 | (Audio?) Preamp /WE (active low) |
+| 5 | 0x20 | Squelch LSB (controls Q203) |
+| 6 | 0x40 | Squelch MSB (controls Q202) |
+| 7 | 0x80 | Mic Mute (inverted) |
 
 ## Port 2 bits
 | Bit | Mask | | Function |
-| -| -|-|-|
+| --- | --- | --- | --- |
 | 0 | 0x01|in |Busy in |
 | 1 | 0x02| out | Busy out |
 | 2 | 0x04|out|
@@ -44,36 +44,36 @@ incomplete, and of course may contain errors.
 
 ## Code Plug layout
 
-| Start | Bytes | Bits | ||
-| -| -| -|- | -|
+| Start | Bytes | Bits | ShortName | Description |
+| --- | --- | --- | --- | --- |
 | 0x00 | 2 || Last Adr | Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
 | 0x02 | 2 || Checksum | Simple 16 bit checksum of plug contents of 16 bit words from 0004-end |
 | 0x04 | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
 | 0x08 | 1 || NumModes | Number of active modes |
 | 0x09 | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples |
 | 0x0d | 1 || BandBM | Bit mapped variable encoding the radio band (see below) |
+| 0x0f | 1 || HomeMode | Number of the "home" mode the radio selects at startup |
 | 0x100 | varies || Start of Mode table |
-
 
 ## Mode table
 
 | Start | Bytes | ||
-| -| -|- | -|
-|0x00 | 3|   RX synthesizer programming bits|
-|0x03 | 3|   TX synthesizer programming bits|
+| --- | --- | --- | --- |
+| 0x00 | 3 | RX synthesizer programming bits |
+| 0x03 | 3 | TX synthesizer programming bits |
 | 0x06 | 1 | Something PL-related |
-| 0x17  |1|Last byte (when ModeTblEntryLen is 24) |
+| 0x17 | 1 | Last byte (when ModeTblEntryLen is 24) |
 
 ## X9000 RSS version 6.00.00 RDT file layout
 
 | Start | Bytes | ||
-| -| -|- | -|
-| 0x2001 | 1 | RadioRange| Radio range (see below)|
+| --- | --- | --- | --- |
+| 0x2001 | 1 | RadioRange | Radio range (see below) |
 
 ## RadioRange to BandBM
 
-| Radio Range|BandBM||
-|-|-|-|
+| Radio Range| BandBM | Frequencies |
+| --- | --- | --- |
 |0x1|0x15|29.7-50.0|
 |0x2|0x14|136-154|
 |0x3|0x14|148-172|
@@ -86,5 +86,3 @@ incomplete, and of course may contain errors.
 |0xa|0x14|482-500|
 |0xb|0x14|494-512|
 |0xc|0x14|806-870|
-
-
