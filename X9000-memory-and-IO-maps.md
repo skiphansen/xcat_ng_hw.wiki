@@ -44,14 +44,15 @@ incomplete, and of course may contain errors.
 
 ## Code Plug layout
 
-| Start | Bytes | ||
-| -| -|- | -|
-| 0x00 | 2 | Last Adr |Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
-| 0x02 | 2 | Checksum |Simple 16 bit checksum of plug contents of 16 bit words from 0004-end
-| 0x08 | 1 | NumModes | Number of active modes |
-| 0x09 | 1 | ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples|
-| 0x0d | 1 | BandBM | Bit mapped variable encoding the radio band (see below)|
-| 0x100 | varies| Start of Mode table |
+| Start | Bytes | Bits | ||
+| -| -| -|- | -|
+| 0x00 | 2 || Last Adr | Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
+| 0x02 | 2 || Checksum | Simple 16 bit checksum of plug contents of 16 bit words from 0004-end |
+| 0x04 | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
+| 0x08 | 1 || NumModes | Number of active modes |
+| 0x09 | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples |
+| 0x0d | 1 || BandBM | Bit mapped variable encoding the radio band (see below) |
+| 0x100 | varies || Start of Mode table |
 
 
 ## Mode table
