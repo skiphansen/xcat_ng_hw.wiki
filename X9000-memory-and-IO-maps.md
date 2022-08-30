@@ -51,6 +51,7 @@ incomplete, and of course may contain errors.
 | 0x04 | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
 | 0x08 | 1 || NumModes | Number of active modes |
 | 0x09 | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples |
+| 0x0B | 1 | at least b3-b0 | MinAlertVol | Minimum alert volume level (prevents turning beeps down too far?) |
 | 0x0D | 1 || BandBM | Bit mapped variable encoding the radio band (see below) |
 | 0x0F | 1 || HomeMode | Number of the "home" mode (does this tie to a control head button?) |
 | 0x14 | 2 ||| Usually 0xC020 |
