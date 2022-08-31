@@ -49,27 +49,41 @@ incomplete, and of course may contain errors.
 | 0x00 | 2 || Last Adr | Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
 | 0x02 | 2 || Checksum | Simple 16 bit checksum of plug contents of 16 bit words from 0004-end |
 | 0x04 | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
+| ... |||||
 | 0x08 | 1 || NumModes | Number of active modes |
 | 0x09 | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples |
+| ... |||||
 | 0x0B | 1 | at least b3-b0 | MinAlertVol | Minimum alert volume level (prevents turning beeps down too far?) |
+| ... |||||
 | 0x0D | 1 || BandBM | Bit mapped variable encoding the radio band (see below) |
+| ... |||||
 | 0x0F | 1 || HomeMode | Number of the "home" mode (does this tie to a control head button?) |
+| ... |||||
 | 0x14 | 2 ||| Usually 0xC020 |
+| ... |||||
 | 0x1A | 1 || InitMode | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
-| 0x41 | 1 | b7 | Siren/PA is attached? |
-||| b6 ||
-||| b5 | 1=manual siren tone airhorn |
-||| b4 | 1=manual siren tone yelp |
-||| b3 | 1=manual siren tone wail |
-||| b2 | 1=ignition sense for public address on; 0=off |
-||| b1 | 1=ignition sense for external radio on; 0=off |
-||| b0 | 1=ignition sense for siren on; 0=off |
-| 0x42 | 1 | b7 | Siren/PA type? 1=Option W589 (PA only); 0=Option W269 (Siren/PA) |
-||| b6 | 1=siren option audio routing off; 0=on |
-||| b5 | 1=hilo/airhorn siren tones off; 0=on |
-||| b4 | 1=siren powers up reset on; 0=off |
-||| b3-b0 | default pa volume level |
-| 0x100 | varies || Start of Mode table |
+| ... |||||
+| 0x41 | 1 | b7 || Siren/PA is attached? |
+||| b6 || ... |
+||| b5 || 1=manual siren tone airhorn |
+||| b4 || 1=manual siren tone yelp |
+||| b3 || 1=manual siren tone wail |
+||| b2 || 1=ignition sense for public address on; 0=off |
+||| b1 || 1=ignition sense for external radio on; 0=off |
+||| b0 || 1=ignition sense for siren on; 0=off |
+| 0x42 | 1 | b7 || Siren/PA type? 1=Option W589 (PA only); 0=Option W269 (Siren/PA) |
+||| b6 || 1=siren option audio routing off; 0=on |
+||| b5 || 1=hilo/airhorn siren tones off; 0=on |
+||| b4 || 1=siren powers up reset on; 0=off |
+||| b3-b0 || default pa volume level |
+| ... |||||
+| 0x69 | 1 | b7 |||
+||| b6 |||
+||| b5 || 1=do ptt id/emergency alert at beginning |
+||| b4 || 1=do ptt id/emergency alert at beginning |
+||| b3-b0 || ptt id/emergency - system delay, hundreds of ms, 0-15 |
+| ... |||||
+| 0x100 | varies ||| Start of Mode table |
 
 ## Mode table
 
