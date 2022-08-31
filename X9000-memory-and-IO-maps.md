@@ -122,20 +122,21 @@ Observed in factory code plugs: 2k ROMs have 0x20 for maxent; 8k have 0x40.  Spe
 Each entry in the mode table contains ModeTblEntryLen bytes which is typically 24.
 The standard 24 byte entry supports a non priority scan list with up to 64 modes.
 
-| Offset | Bytes | |
-| --- | --- | --- |
-| 0x00 | 3 | RX synthesizer programming bits |
-| 0x03 | 3 | TX synthesizer programming bits |
-| 0x06 | 1 | Index into PL table for Rx tone/code |
-| 0x07 | 1 | Index into PL table for Tx tone/code |
-| 0x08 | 1 | Tx timeout timer in 5 second increments 0 -> 0x7f |
-| 0x09 | 1 | ? |
-| 0x0a | 1 | lowband bit 0x10 = extender on/off related |
-| 0x0b | 1 | Priorty 1 scan mode |
-| 0x0c | 1 | Priorty 2 scan mode |
-| 0x0d | 3 | talk around TX synthesizer programming bits|
-| 0x0e | 2 | ??? |
-| 0x10 | 8 | Non priority (NP) scan list bit map |
+| Offset | Bytes | Bits ||
+| --- | --- | --- | --- |
+| 0x00 | 3 | | RX synthesizer programming bits |
+| 0x03 | 3 | | TX synthesizer programming bits |
+| 0x06 | 1 | | Index into PL table for Rx/Tx tone/code |
+| 0x07 | 1 | b6 - b0| Tx timeout timer<br>0: None, otherwise timeout in 5 second increments |
+| 0x07 |   | b7 | 1 = PTT NOT allowed |
+| 0x08 | 1 |  | ??? |
+| 0x09 | 1 |  | ??? |
+| 0x0a | 1 | | lowband bit 0x10 = extender on/off related |
+| 0x0b | 1 | | Priorty 1 scan mode |
+| 0x0c | 1 | | Priorty 2 scan mode |
+| 0x0d | 3 | | talk around TX synthesizer programming bits|
+| 0x0e | 2 | | ??? |
+| 0x10 | 8 | | Non priority (NP) scan list bit map |
 
 
 ## Synthesizer programming bits
@@ -170,8 +171,8 @@ The PL/MPL table consists of ?? 4 byte entries. The first 2 bytes are for the re
 
 The first 16 entries are reserved for MPL usage, the remaining entries are indexed by offset 7 of the mode entry.
 
-TxTone frequency = 17.70666 * Tx multiplier
 RxTone frequency = 61.22666 * Rx multiplier
+TxTone frequency = 17.70666 * Tx multiplier
 
 PL tones range from 67.0 to 254.1 hz or 0x9006 to 0xb0ac for rx and 0x84a2 to 0x9193 for tx.
 
