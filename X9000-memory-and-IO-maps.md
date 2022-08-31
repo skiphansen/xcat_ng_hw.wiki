@@ -56,6 +56,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x02 | 2 || Checksum | Simple 16 bit checksum of plug contents of 16 bit words from 0004-end |
 | 0x04 | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
 | ... |||||
+| 0x07 | 1 || SB9600_Adr | Radio's address on SB9600 bus (usually 1) |
 | 0x08 | 1 || NumModes | Number of active modes |
 | 0x09 | 1 || MaxModes | Largest number of modes possible in this code plug |
 | 0x0A | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table -- this is 24 (0x18) in all known examples |
