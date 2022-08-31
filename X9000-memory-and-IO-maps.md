@@ -66,6 +66,8 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | ... |||||
 | 0x14 | 2 ||| Usually 0xC020 |
 | ... |||||
+| 0x18 | 2 || PLOffset | Offset to (M?)PL data
+| ... |||||
 | 0x1A | 1 || InitMode | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
 | 0x1B | 1 || NumMPLs | Number of MPLs active in the code plug |
 | ... |||||
