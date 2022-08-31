@@ -44,8 +44,6 @@ incomplete, and of course may contain errors.
 
 ## Code Plug layout
 
-NB: I may have some of the offsets in the following off by 1 byte because there's a leading byte in the .RDT file that isn't part of the actual plug sent to the radio.  I'll work on cleaning that up. /drb
-
 | Start | Bytes | Bits | ShortName | Description |
 | --- | --- | --- | --- | --- |
 | 0x00 | 2 || Last Adr | Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
@@ -64,7 +62,8 @@ NB: I may have some of the offsets in the following off by 1 byte because there'
 ||| b2 | 1=ignition sense for public address on; 0=off |
 ||| b1 | 1=ignition sense for external radio on; 0=off |
 ||| b0 | 1=ignition sense for siren on; 0=off |
-| 0x42 | 1 | b6 | 1=siren option audio routing off; 0=on |
+| 0x42 | 1 | b7 | Siren/PA type? 1=Option W589 (PA only); 0=Option W269 (Siren/PA) |
+||| b6 | 1=siren option audio routing off; 0=on |
 ||| b5 | 1=hilo/airhorn siren tones off; 0=on |
 ||| b4 | 1=siren powers up reset on; 0=off |
 ||| b3-b0 | default pa volume level |
