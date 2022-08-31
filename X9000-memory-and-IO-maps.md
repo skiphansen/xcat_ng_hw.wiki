@@ -70,7 +70,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x1A | 1 || InitMode | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
 | 0x1B | 1 || NumMPLs | Number of MPLs active in the code plug |
 | ... |||||
-| 0x19 | 2 || MPLDataPtr | Offset in code plug where MPL data begins -- observed to be 0700 in 2k, 1E00 in 8k plugs |
+| 0x19 | 2 || MPLDataPtr | Offset in code plug where PL/MPL table begins -- observed to be 0700 in 2k, 1E00 in 8k plugs |
 | ... |||||
 | 0x41 | 1 | b7 || Siren/PA is attached? |
 ||| b6 || ... |
@@ -154,18 +154,18 @@ Remember this information is for the Syntor X, not the X9000 but the RF circuitr
 | Offset | Bits | Description |
 | --- | --- | --- |
 | 0 | b5-b0 | A |
-| 0 | b7-b6 | LS 2 bits of B |
+|   | b7-b6 | LS 2 bits of B |
 | 1 | b7-b0 | MS 8 bits of B |
 | 2 | b1-b0 | R - reference frequency 01: 6.25 KHz, 10: 4.1666 Khz, 11: 5 Khz |
-| 2 | b3-b2 | C |
-| 2 | b5-b4 | S |
+|   | b3-b2 | C |
+|   | b5-b4 | S |
+|   | b7-b6 | V |
 
+## PL/MPL table
 
-## PL table
+The PL/MPL table consists of ?? 4 byte entries. The first 2 bytes are for the receiver, the last 2 bytes are for the transmitter.
 
-The PL table consists of ?? 4 byte entries indexed by offset 7 of the mode entry.
-The first 16 bits are the multiplier for the receiver, the second 16 bits are
-multiplier for the transmitter.
+The first 16 entries are reserved for MPL usage, the remaining entries are indexed by offset 7 of the mode entry.
 
 TxTone frequency = 17.70666 * Tx multiplier
 RxTone frequency = 61.22666 * Rx multiplier
