@@ -70,7 +70,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x1A | 1 || InitMode | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
 | 0x1B | 1 || NumMPLs | Number of MPLs active in the code plug |
 | ... |||||
-| 0x19 | 2 || MPLDataPtr | Offset in code plug where PL/MPL table begins -- observed to be 0700 in 2k, 1E00 in 8k plugs |
+| 0x18 | 2 || MPLDataPtr | Offset in code plug where PL/MPL table begins -- observed to be 0700 in 2k, 1E00 in 8k plugs |
 | ... |||||
 | 0x41 | 1 | b7 || Siren/PA is attached? |
 ||| b6 || ... |
