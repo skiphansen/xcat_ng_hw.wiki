@@ -11,9 +11,13 @@ incomplete, and of course may contain errors.
 | 0028 | 003F | Nothing |
 | 0040 | 013F | MPU on-board RAM |
 | 0140 | 3FFF | Nothing |
-| 4000 | 4007 | Synthesizer registers, latch U503 (usually written thrice: once with desired bit pattern, then again with A3=STROBE, then again without A3) [write only] |
-| 4008 | 7FFF | Nothing |
-| 8000 | BFFF | Code plug (observed: 2k: -87FF, 8k: -9FFF; presumably a 16k would be -BFFF) |
+| 4000 | 4007 | Write (only) synthesizer registers, latch U503 strobe low |
+| 4008 | 400F | Write (only) synthesizer registers, latch U503 strobe high|
+| 4010 | 7FFF | Alias of the synthesizer registers, i.e. not used |
+| 8000 | 8FFF | Code plug, 2k EEPROM |
+|      | 9FFF | Code plug, 4k EEPROM (was an 4k ever used ?) |
+|      | AFFF | Code plug, 8k EEPROM |
+|      | BFFF | Code plug, 16k EEPROM (was an 16k ever used ?) |
 | C000 | C000 | Write: Audio Control Bus, latch U504 |
 | C000 | CFFF | Read: Firmware EPROM |
 
