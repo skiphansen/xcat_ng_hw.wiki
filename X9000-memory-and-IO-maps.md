@@ -108,8 +108,6 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x100 | varies ||| Start of Mode table |
 | 0x700<br>0x1e00 | ? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
 
-
-
 ## Mode table
 
 | Start | Bytes | ||
@@ -118,6 +116,31 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x03 | 3 | TX synthesizer programming bits |
 | 0x06 | 1 | Something PL-related |
 | 0x17 | 1 | Last byte (when ModeTblEntryLen is 24) |
+
+## PL table
+
+The PL table consists of ?? 4 byte entries indexed by offset 7 of the mode entry.
+The first 16 bits are the multiplier for the receiver, the second 16 bits are
+multiplier for the transmitter.
+
+TxTone frequency = 17.70666 * Tx multiplier
+RxTone frequency = 61.22666 * Rx multiplier
+
+PL tones range from 67.0 to 254.1 hz or 0x9006 to 0xb0ac for rx and 0x84a2 to 0x9193 for tx.
+
+PL tones are probably distinguished from DPL tones by the top 2 bits of the entry, for DPL
+I believe they are always 11.
+
+DPL codes are the same for Rx and Tx.  The actual encoding format is unknown.
+
+Example DPL codes
+
+| Code | Value in PL table |
+|-|-|
+|023|0xf864|
+|025|0xfc54|
+|026|0xfc4c|
+|031|0xf434|
 
 ## X9000 RSS version 6.00.00 RDT file layout
 
