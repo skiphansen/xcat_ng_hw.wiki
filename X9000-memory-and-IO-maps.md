@@ -106,6 +106,9 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x6F | 2 || PTTidUnitID | Unit ID for ptt id / emergency alert |
 | ... |||||
 | 0x100 | varies ||| Start of Mode table |
+| 0x700<br>0x1e00 | ? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
+
+
 
 ## Mode table
 
