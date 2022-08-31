@@ -56,6 +56,13 @@ incomplete, and of course may contain errors.
 | 0x0F | 1 || HomeMode | Number of the "home" mode (does this tie to a control head button?) |
 | 0x14 | 2 ||| Usually 0xC020 |
 | 0x1A | 1 || InitMode | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
+| 0x41 | 1 | b6 | 1=siren option routing off; 0=on
+||| b4 | 1=manual siren tone yelp |
+||| b3 | 1=manual siren tone wail |
+||| b1 | 0=hilo/airhorn yes; 1=no |
+||| b0 | 1=ignition sense for siren on; 0=off |
+| 0x42 | 1 | b6 | 1=siren option audio routing off; 0=on |
+||| b5 |  1=hilo/airhorn siren tones off; 0=on |
 | 0x100 | varies || Start of Mode table |
 
 ## Mode table
