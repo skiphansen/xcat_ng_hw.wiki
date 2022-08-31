@@ -51,8 +51,8 @@ incomplete, and of course may contain errors.
 | 0x04 | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
 | ... |||||
 | 0x08 | 1 || NumModes | Number of active modes |
-| 0x09 | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table<br>this is 24 (0x18) in all known examples |
-| ... |||||
+| 0x09 | 1 || MaxModes | Largest number of modes possible in this code plug |
+| 0x0A | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table -- this is 24 (0x18) in all known examples |
 | 0x0B | 1 | at least b3-b0 | MinAlertVol | Minimum alert volume level (prevents turning beeps down too far?) |
 | ... |||||
 | 0x0D | 1 || BandBM | Bit mapped variable encoding the radio band (see below) |
@@ -62,6 +62,9 @@ incomplete, and of course may contain errors.
 | 0x14 | 2 ||| Usually 0xC020 |
 | ... |||||
 | 0x1A | 1 || InitMode | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
+| 0x1B | 1 || NumMPLs | Number of MPLs active in the code plug |
+| ... |||||
+| 0x19 | 2 || MPLDataPtr | Offset in code plug where MPL data begins -- observed to be 0700 in 2k, 1E00 in 8k plugs |
 | ... |||||
 | 0x41 | 1 | b7 || Siren/PA is attached? |
 ||| b6 || ... |
