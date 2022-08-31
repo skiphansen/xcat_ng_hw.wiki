@@ -129,8 +129,19 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x06 | 1 | | Index into PL table for Rx/Tx tone/code |
 | 0x07 |   | b7 | 1 = PTT NOT allowed |
 | 0x07 | 1 | b6 - b0 | Tx timeout timer<br>0: None, otherwise timeout in 5 second increments |
-| 0x08 | 1 |  | ??? |
-| 0x09 | 1 |  | ??? |
+| 0x08 | 1 | b7  | 1: MPL for Rx tone/code |
+| 0x08 |   | b6 | ??? |
+| 0x08 |   | b5 | ??? |
+| 0x08 |   | b3-b4 | Talkback scan 0: Off, 1: not used, 2: On, 3: Operator select |
+| 0x08 |   | b2 | Scan Type 0: Carrier squelch, 1: Coded |
+| 0x08 |   | b0-b1 | Scanning 0: Off, 1: not used, 2: On, 3: Operator select |
+| 0x09 | 1 | b7  | 1: MPL for Rx tone/code |
+| 0x09 |  | b6  | 1: MPL for Tx tone/code |
+| 0x09 |  | b5  | ??? |
+| 0x09 |  | b4  | ??? |
+| 0x09 |  | b3  | 1: reverse burst enabled |
+| 0x09 |  | b2  | ??? |
+| 0x09 |  | b1-b0  | UnMute type 0: STD/STD, 1: not used 2: AND/STD, 3: AND/OR |
 | 0x0a | 1 | | lowband bit 0x10 = extender on/off related |
 | 0x0b | 1 | | Priorty 1 scan mode |
 | 0x0c | 1 | | Priorty 2 scan mode |
