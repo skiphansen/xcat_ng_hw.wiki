@@ -59,10 +59,13 @@ incomplete, and of course may contain errors.
 | 0x41 | 1 | b6 | 1=siren option routing off; 0=on
 ||| b4 | 1=manual siren tone yelp |
 ||| b3 | 1=manual siren tone wail |
-||| b1 | 0=hilo/airhorn yes; 1=no |
+||| b2 | 1=ignition sense for public address on; 0=off |
+||| b1 | 1=ignition sense for external radio on; 0=off |
 ||| b0 | 1=ignition sense for siren on; 0=off |
 | 0x42 | 1 | b6 | 1=siren option audio routing off; 0=on |
-||| b5 |  1=hilo/airhorn siren tones off; 0=on |
+||| b5 | 1=hilo/airhorn siren tones off; 0=on |
+||| b4 | 1=siren powers up reset on; 0=off |
+||| b3-b0 | default pa volume level |
 | 0x100 | varies || Start of Mode table |
 
 ## Mode table
