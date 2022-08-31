@@ -85,6 +85,19 @@ incomplete, and of course may contain errors.
 ||| b5 || 1=do ptt id/emergency alert at beginning |
 ||| b4 || 1=do ptt id/emergency alert at beginning |
 ||| b3-b0 || ptt id/emergency - system delay, hundreds of ms, 0-15 |
+| 0x6A | 1 | b7 || ptt id/emergency - 1=use specified mode for ptt id |
+||| b6 || 1=mode slaved ptt id |
+||| b5 || 1=disable ptt id sidetone |
+||| b4 || 1=silent alarm |
+||| b3 |||
+||| b2 |||
+||| b1 |||
+||| b0 |||
+| ... |||||
+| 0x6C | 1 || PTTidMode | Use mode for ptt id / emergency alert, or current mode if 0 |
+| 0x6D | 1 || PTTidSysNo | System number for ptt id / emergency alert |
+| 0x6E | 1 || PTTidGroupNo | Group number for ptt id / emergency alert |
+| 0x6F | 2 || PTTidUnitID | Unit ID for ptt id / emergency alert |
 | ... |||||
 | 0x100 | varies ||| Start of Mode table |
 
