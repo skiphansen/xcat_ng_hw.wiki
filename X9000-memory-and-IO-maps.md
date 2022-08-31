@@ -70,7 +70,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x1A | 1 || InitMode | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
 | 0x1B | 1 || NumMPLs | Number of MPLs active in the code plug |
 | ... |||||
-| 0x41 | 1 | b7 || Siren/PA is attached? |
+| 0x40 | 1 | b7 || Siren/PA is attached? |
 ||| b6 || ... |
 ||| b5 || 1=manual siren tone airhorn |
 ||| b4 || 1=manual siren tone yelp |
@@ -78,7 +78,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 ||| b2 || 1=ignition sense for public address on; 0=off |
 ||| b1 || 1=ignition sense for external radio on; 0=off |
 ||| b0 || 1=ignition sense for siren on; 0=off |
-| 0x42 | 1 | b7 || Siren/PA type? 1=Option W589 (PA only); 0=Option W269 (Siren/PA) |
+| 0x41 | 1 | b7 || Siren/PA type? 1=Option W589 (PA only); 0=Option W269 (Siren/PA) |
 ||| b6 || 1=siren option audio routing off; 0=on |
 ||| b5 || 1=hilo/airhorn siren tones off; 0=on |
 ||| b4 || 1=siren powers up reset on; 0=off |
