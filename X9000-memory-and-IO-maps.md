@@ -44,6 +44,8 @@ incomplete, and of course may contain errors.
 
 ## Code Plug layout
 
+I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to edit tonight. /drb
+
 | Start | Bytes | Bits | ShortName | Description |
 | --- | --- | --- | --- | --- |
 | 0x00 | 2 || Last Adr | Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
