@@ -14,10 +14,9 @@ incomplete, and of course may contain errors.
 | 4000 | 4007 | Write (only) synthesizer registers, latch U503 strobe low |
 | 4008 | 400F | Write (only) synthesizer registers, latch U503 strobe high|
 | 4010 | 7FFF | Alias of the synthesizer registers, i.e. not used |
-| 8000 | 8FFF | Code plug, 2k EEPROM |
-|      | 9FFF | Code plug, 4k EEPROM (was an 4k ever used ?) |
-|      | AFFF | Code plug, 8k EEPROM |
-|      | BFFF | Code plug, 16k EEPROM (was an 16k ever used ?) |
+| 8000 | 87FF | Code plug, 2k EEPROM |
+|      | 9FFF | Code plug, 8k EEPROM |
+|      | BFFF | Code plug, 16k EEPROM (radio contains provision for such a rom, maybe for 255 mode SP support?) |
 | C000 | C000 | Write: Audio Control Bus, latch U504 |
 | C000 | CFFF | Read: Firmware EPROM |
 
