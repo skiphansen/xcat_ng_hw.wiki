@@ -18,7 +18,7 @@ incomplete, and of course may contain errors.
 |      | 9FFF | Code plug, 8k EEPROM |
 |      | BFFF | Code plug, 16k EEPROM (radio contains provision for such a rom, maybe for 255 mode SP support?) |
 | C000 | C000 | Write: Audio Control Bus, latch U504 |
-| C000 | CFFF | Read: Firmware EPROM |
+| C000 | FFFF | Read: Firmware EPROM |
 
 ### Audio control bus bitmap
 
