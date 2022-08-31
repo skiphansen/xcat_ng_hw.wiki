@@ -123,14 +123,17 @@ there will be fewer entries
 Each entry in the mode table contains ModeTblEntryLen bytes which is typically 24.
 The standard 24 byte entry supports a non priority scan list with up to 64 modes.
 
-| Offset | Bytes | |
-| --- | --- | --- |
-| 0x00 | 3 | RX synthesizer programming bits (see below) |
-| 0x03 | 3 | TX synthesizer programming bits (see below) |
-| 0x06 | 1 | Something PL-related ? |
-| 0x07 | 1 | Index into PL table for Rx/Tx tone/code|
-| 0x08 | 1 | ModeFlags, see below |
+| Offset | Bytes | ||
+| --- | --- | --- | --- |
+| 0x00 | 3 | RX synthesizer programming bits |
+| 0x03 | 3 | TX synthesizer programming bits |
+| 0x06 | 1 | Index into PL table for Rx tone/code |
+| 0x07 | 1 | Index into PL table for Tx tone/code |
+| 0x08 | 1 | Tx timeout timer in 5 second increments 0 -> 0x7f |
+| 0x09 | 1 | ? |
 | 0x0a | 1 | lowband bit 0x10 = extender on/off related |
+| 0x0b | 1 | Priorty 1 scan mode |
+| 0x0c | 1 | Priorty 2 scan mode |
 | 0x0d | 3 | talk around TX synthesizer programming bits|
 | 0x0e | 2 | ??? |
 | 0x10 | 8 | Non priority (NP) scan list bit map |
