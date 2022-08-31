@@ -44,6 +44,8 @@ incomplete, and of course may contain errors.
 
 ## Code Plug layout
 
+NB: I may have some of the offsets in the following off by 1 byte because there's a leading byte in the .RDT file that isn't part of the actual plug sent to the radio.  I'll work on cleaning that up. /drb
+
 | Start | Bytes | Bits | ShortName | Description |
 | --- | --- | --- | --- | --- |
 | 0x00 | 2 || Last Adr | Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
