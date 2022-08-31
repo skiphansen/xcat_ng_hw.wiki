@@ -36,14 +36,14 @@ incomplete, and of course may contain errors.
 ## Port 2 bits
 | Bit | Mask | | Function |
 | --- | --- | --- | --- |
-| 0 | 0x01|in |Busy in |
-| 1 | 0x02| out | Busy out |
-| 2 | 0x04|out|
-| 3 | 0x08||
-| 4 | 0x10|out|
-| 5 | 0x20|out|
-| 6 | 0x40||
-| 7 | 0x80|out|
+| 0 | 0x01 | in | Busy In |
+| 1 | 0x02 | out | Busy Out |
+| 2 | 0x04 | out | PL/DPL Filter Sel |
+| 3 | 0x08 || Serial RX Data |
+| 4 | 0x10 | out | (Serial?) TX Data |
+| 5 | 0x20 | out | Preamp Clock |
+| 6 | 0x40 || Alert Tone |
+| 7 | 0x80 | out | Preamp Data |
 
 ## Code Plug layout
 
