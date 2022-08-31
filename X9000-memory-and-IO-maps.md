@@ -122,10 +122,10 @@ there will be fewer entries
 Each entry in the mode table contains ModeTblEntryLen bytes which is typically 24.
 The standard 24 byte entry supports a non priority scan list with up to 64 modes.
 
-| Offset | Bytes | ||
-| --- | --- | --- | --- |
-| 0x00 | 3 | RX synthesizer programming bits |
-| 0x03 | 3 | TX synthesizer programming bits |
+| Offset | Bytes | |
+| --- | --- | --- |
+| 0x00 | 3 | RX synthesizer programming bits (see below) |
+| 0x03 | 3 | TX synthesizer programming bits (see below) |
 | 0x06 | 1 | Something PL-related ? |
 | 0x07 | 1 | Index into PL table for Rx/Tx tone/code|
 | 0x08 | 1 | ModeFlags, see below |
@@ -135,7 +135,7 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x10 | 8 | Non priority (NP) scan list bit map |
 
 
-## RX synthesizer programming bits
+## Synthesizer programming bits
 
 5 values are needed to program the synthesizer  to generate the needed VCO frequency.  This values are A, B, C, V and R.
 
