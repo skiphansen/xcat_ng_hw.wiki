@@ -53,17 +53,16 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | --- | --- | --- | --- | --- |
 | 0x00 | 2 || Last Adr | Offset of last byte in plug MSB, LSB  (observed: 2k: 07FF, 8k: 1FFF; presumably a 16k would be 0x3FFF) |
 | 0x02 | 2 || Checksum | Simple 16 bit checksum of plug contents of 16 bit words from 0004-end |
-| 0x04 | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
 | ... |||||
 | 0x07 | 1 || SB9600_Adr | Radio's address on SB9600 bus (usually 1) |
 | 0x08 | 1 || NumModes | Number of active modes |
-| 0x09 | 1 || MaxModes | Largest number of modes possible in this code plug |
-| 0x0A | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table -- this is 24 (0x18) in all known examples |
-| 0x0B | 1 | at least b3-b0 | MinAlertVol | Minimum alert volume level (prevents turning beeps down too far?) |
+| 0x09 | 1 || ModeTblEntryLen | The number of bytes in a single mode in the mode table -- this is 24 (0x18) in all known examples |
+| 0x0A | 1 | at least b3-b0 | MinAlertVol | Minimum alert volume level (prevents turning beeps down too far?) |
+| 0x0B | 1 | b2-b0 | DefSquelch | Default squelch setting, values 0-4 |
 | ... |||||
 | 0x0D | 1 || BandBM | Bit mapped variable encoding the radio band (see below) |
 | ... |||||
-| 0x0F | 1 || HomeMode | Number of the "home" mode (does this tie to a control head button?) |
+| 0x0E | 1 || HomeMode | Home mode |
 | ... |||||
 | 0x14 | 2 ||| Usually 0xC020 |
 | ... |||||
@@ -124,8 +123,8 @@ Observed in factory code plugs: 2k ROMs have 0x20 for maxent; 8k have 0x40.  Spe
 Each entry in the mode table contains ModeTblEntryLen bytes which is typically 24.
 The standard 24 byte entry supports a non priority scan list with up to 64 modes.
 
-| Offset | Bytes | ||
-| --- | --- | --- | --- |
+| Offset | Bytes | |
+| --- | --- | --- |
 | 0x00 | 3 | RX synthesizer programming bits |
 | 0x03 | 3 | TX synthesizer programming bits |
 | 0x06 | 1 | Index into PL table for Rx tone/code |
