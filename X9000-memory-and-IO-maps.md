@@ -226,6 +226,8 @@ Example DPL codes
 
 | Start | Bytes | ||
 | --- | --- | --- | --- |
+| 0x0000 | 1 | | value 0x00 |
+| 0x0001 | 8192 | | binary Code Plug data |
 | 0x2001 | 1 | RadioRange | Radio range (see below) |
 
 ## RadioRange to BandBM
