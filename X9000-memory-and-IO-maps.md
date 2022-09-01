@@ -146,26 +146,26 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x07 |   | b7    | 1 = PTT NOT allowed |
 | 0x07 | 1 | b6-b0 | Tx timeout timer<br>0=None, otherwise timeout in units of 5 seconds |
 | 0x08 | 1 | b7    | 1=MPL for Rx tone/code |
-| 0x08 |   | b6    | ??? |
-| 0x08 |   | b5    | ??? |
-| 0x08 |   | b4-b3 | Talkback scan 00=Off, 01=not used, 10=On, 11=Operator select |
-| 0x08 |   | b2    | Scan Type 0=Carrier squelch, 1=Coded |
-| 0x08 |   | b1-b0 | Scanning 0=Off, 01=not used, 10=On, 11=Operator select |
+|      |   | b6    | ??? |
+|      |   | b5    | ??? |
+|      |   | b4-b3 | Talkback scan 00=Off, 01=not used, 10=On, 11=Operator select |
+|      |   | b2    | Scan Type 0=Carrier squelch, 1=Coded |
+|      |   | b1-b0 | Scanning 0=Off, 01=not used, 10=On, 11=Operator select |
 | 0x09 | 1 | b7    | 1=MPL for Rx tone/code |
-| 0x09 |   | b6    | 1=MPL for Tx tone/code |
-| 0x09 |   | b5    | ??? |
-| 0x09 |   | b4    | ??? |
-| 0x09 |   | b3    | 1=reverse burst enabled |
-| 0x09 |   | b2    | ??? |
-| 0x09 |   | b1-b0 | Mute/unmute type 00=STD/STD, 01=not used, 10=AND/STD, 11=AND/OR |
+|      |   | b6    | 1=MPL for Tx tone/code |
+|      |   | b5    | ??? |
+|      |   | b4    | ??? |
+|      |   | b3    | 1=reverse burst enabled |
+|      |   | b2    | ??? |
+|      |   | b1-b0 | Mute/unmute type 00=STD/STD, 01=not used, 10=AND/STD, 11=AND/OR |
 | 0x0a | 1 | b7    | ??? |
-| 0x0a |   | b6    | ??? |
-| 0x0a |   | b5    | ??? |
-| 0x0a |   | b4    | 1=extender on (lowband only) ??|
-| 0x0a |   | b3    | ??? |
-| 0x0a |   | b2    | ??? |
-| 0x0a |   | b1    | ??? |
-| 0x0a |   | b0    | ??? |
+|      |   | b6    | ??? |
+|      |   | b5    | ??? |
+|      |   | b4    | 1=extender on (lowband only) ??|
+|      |   | b3    | ??? |
+|      |   | b2    | ??? |
+|      |   | b1    | ??? |
+|      |   | b0    | ??? |
 | 0x0b | 1 |       | Priority 1 scan mode |
 | 0x0c | 1 |       | Priority 2 scan mode |
 | 0x0d | 3 |       | talk around TX synthesizer programming bits (like 0x00-0x03?) |
