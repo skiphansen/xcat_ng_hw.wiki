@@ -103,6 +103,27 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x6D | 1 |       | PTTidGroupNo    | Group number for ptt id / emergency alert |
 | 0x6E | 2 |       | PTTidUnitID     | Unit ID for ptt id / emergency alert |
 | ... |||||
+| 0x70 | 1 |       |                 | DTMF unit bits |
+|      |   | b5    |                 | 1=horn and lights enabled |
+|      |   | b4    |                 ||
+|      |   | b3    |                 | 1=keypad disabled |
+| 0x71 | 1 |       |                 | DTMF decoder muting group, two BCD digits, but digit 0 is replaced by 'b'<br>i.e. 00=>bb, 10=>1b, etc |
+| 0x72 | 2 |       |                 | DTMF decoder - unit id, as four BCD digits |
+| 0x74 | 1 | b7-b4 |                 | DTMF auto connect code<br>digits 1-9 represent themselves, a=*, b=0, c=# |
+| ... |||||
+| 0x76 | 1 | b3-b0 |                 | DTMF digit / interdigit time<br>60 to 360 ms in steps of 20ms, 0=60, f=360 |
+| 0x77 | 1 | b1    |                 | DTMF unit - global mode slaved telephone on |
+|      |   | b2    |                 | DTMF unit - global mode slaved DTMF unit call on |
+| 0x78 | 1 | b3    |                 | DTMF decoder - 1=no muting |
+|      |   | b2    |                 | DTMF decoder - 1=DTMF unit call encode and decode on |
+|      |   | b1    |                 ||
+|      |   | b0    |                 | DTMF decoder - 1=telephone interconnect encode on |
+| 0x79 | 1 | b7-b4 |                 | DTMF auto disconnect code, like connect code in 0x74 bit b7-b4 |
+| ... |||||
+| 0x7b | 1 | b3-b0 |                 | DTMF system delay, 150 ms to 2550 ms in steps of 160 ms<br>0=150, f=2550 |
+| 0x7c | 1 | b7-b4 |                 | DTMF unit horn duration, 2 sec to 58 sec in steps of 4 sec, or infinite<br>0=infinite, 1=2, f=58 |
+|      |   | b3-b0 |                 | DTMF unit lights duration, 16 sec to 240 sec in steps of 16 sec, or infinite<br>0=infinite, 1=16, f=240 |
+| ... |||||
 | 0x100 | varies ||| Start of Mode table |
 | 0x700<br>0x1e00 | ? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
 
