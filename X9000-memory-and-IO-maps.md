@@ -125,7 +125,23 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | Offset | Bytes | Bits ||
 | --- | --- | --- | --- |
 | 0x00 | 3 | | RX synthesizer programming bits |
+| 0x00 || b7-b6 | Synthesizer program: B1-B0 |
+||| b5-b0 | Synthesizer program: A5-A0 |
+| 0x01 || b7-b0 | Synthesizer program: B9-B2 |
+| 0x02 || b7 | ? |
+||| b6 | MPU crystal frequency shift |
+||| b5-b4 | Synthesizer program: C1-C0 |
+||| b3-b2 | Synthesizer program: V1-V0 |
+||| b1-b0 | Synthesizer program: R1-R0 (on low band, X0 extender enable instead of R0) |
 | 0x03 | 3 | | TX synthesizer programming bits |
+| 0x03 || b7-b6 | Synthesizer program: B1-B0 |
+||| b5-b0 | Synthesizer program: A5-A0 |
+| 0x04 || b7-b0 | Synthesizer program: B9-B2 |
+| 0x05 || b7 | ? |
+||| b6 | ? |
+||| b5-b4 | Synthesizer program: C1-C0 |
+||| b3-b2 | Synthesizer program: V1-V0 |
+||| b1-b0 | Synthesizer program: R1-R0 (on low band, X0 extender enable instead of R0) |
 | 0x06 | 1 | | Index into PL table for Rx/Tx tone/code |
 | 0x07 |   | b7 | 1 = PTT NOT allowed |
 | 0x07 | 1 | b6 - b0 | Tx timeout timer<br>0: None, otherwise timeout in 5 second increments |
@@ -173,13 +189,13 @@ Remember this information is for the Syntor X, not the X9000 but the RF circuitr
 
 | Offset | Bits | Description |
 | --- | --- | --- |
-| 0 | b5-b0 | A |
-|   | b7-b6 | LS 2 bits of B |
+| 0 | b7-b6 | LS 2 bits of B |
+|   | b5-b0 | A |
 | 1 | b7-b0 | MS 8 bits of B |
-| 2 | b1-b0 | R - reference frequency 01: 6.25 KHz, 10: 4.1666 Khz, 11: 5 Khz |
-|   | b3-b2 | C |
+| 2 | b7-b6 | V |
 |   | b5-b4 | S |
-|   | b7-b6 | V |
+|   | b3-b2 | C |
+|   | b1-b0 | R - reference frequency 01: 6.25 KHz, 10: 4.1666 Khz, 11: 5 Khz |
 
 ## PL/MPL table
 
