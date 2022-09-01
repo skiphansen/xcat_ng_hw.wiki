@@ -144,7 +144,7 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 |      |   | b1-b0 | Synthesizer program: R1-R0 (on low band, X0 extender enable instead of R0) |
 | 0x06 | 1 |       | Index into PL table for Rx/Tx tone/code |
 | 0x07 |   | b7    | 1 = PTT NOT allowed |
-| 0x07 | 1 | b6-b0 | Tx timeout timer<br>0: None, otherwise timeout in 5 second increments |
+| 0x07 | 1 | b6-b0 | Tx timeout timer<br>0=None, otherwise timeout in units of 5 seconds |
 | 0x08 | 1 | b7    | 1=MPL for Rx tone/code |
 | 0x08 |   | b6    | ??? |
 | 0x08 |   | b5    | ??? |
