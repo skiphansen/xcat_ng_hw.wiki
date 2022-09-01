@@ -153,7 +153,6 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x0b | 1 | | Priorty 1 scan mode |
 | 0x0c | 1 | | Priorty 2 scan mode |
 | 0x0d | 3 | | talk around TX synthesizer programming bits|
-| 0x0e | 2 | | ??? |
 | 0x10 | 8 | | Non priority (NP) scan list bit map |
 
 
