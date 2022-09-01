@@ -163,9 +163,9 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 |      |   | b5    | ??? |
 |      |   | b4    | 1=extender on (lowband only) ??|
 |      |   | b3    | ??? |
-|      |   | b2    | ??? |
-|      |   | b1    | ??? |
-|      |   | b0    | ??? |
+|      |   | b2    | DTMF unit - enable mode-slaved DTMF unit call |
+|      |   | b1    | DTMF unit - mode slaved telephone interconnect RX |
+|      |   | b0    | DTMF unit - mode slaved telephone interconnect TX |
 | 0x0b | 1 |       | Priority 1 scan mode |
 | 0x0c | 1 |       | Priority 2 scan mode |
 | 0x0d | 3 |       | talk around TX synthesizer programming bits (like 0x00-0x03?) |
