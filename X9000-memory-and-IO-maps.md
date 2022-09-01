@@ -103,25 +103,6 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x6E | 1 || PTTidGroupNo | Group number for ptt id / emergency alert |
 | 0x6F | 2 || PTTidUnitID | Unit ID for ptt id / emergency alert |
 | ... |||||
-| 0x83 | 1 | b7 || |
-| | | b6 || |
-| | | b5 || |
-| | | b4 || 1=Extender On |
-| | | b3 || |
-| | | b2 || |
-| | | b1 || |
-| | | b0 || |
-| ... |||||
-| 0x86 | 1 | b7 || |
-| | | b7 || 1=configuration mode active (set by ENTBUT, cleared by EXTBUT)|
-| | | b6 || |
-| | | b5 || |
-| | | b4 || |
-| | | b3 || |
-| | | b2 || |
-| | | b1 || |
-| | | b0 || used for something |
-
 | 0x100 | varies ||| Start of Mode table |
 | 0x700<br>0x1e00 | ? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
 
