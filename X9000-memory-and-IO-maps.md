@@ -62,6 +62,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | ... |||||
 | 0x0D | 1 |       | BandBM          | Bit mapped variable encoding the radio band (see below) |
 | 0x0E | 1 |       | HomeMode        | Home mode |
+| 0x0f | 1 |       |                 | Total user+option modes configured in system setup (may be less than in offset 0x08) |
 | ... |||||
 | 0x14 | 2 |       |                 | Usually 0xC020 |
 | ... |||||
