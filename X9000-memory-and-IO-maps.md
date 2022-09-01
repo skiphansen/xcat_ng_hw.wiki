@@ -124,53 +124,52 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 
 | Offset | Bytes | Bits ||
 | --- | --- | --- | --- |
-| 0x00 | 3 | | RX synthesizer programming bits |
-| 0x00 || b7-b6 | Synthesizer program: B1-B0 |
-||| b5-b0 | Synthesizer program: A5-A0 |
-| 0x01 || b7-b0 | Synthesizer program: B9-B2 |
-| 0x02 || b7 | ? |
-||| b6 | MPU crystal frequency shift |
-||| b5-b4 | Synthesizer program: C1-C0 |
-||| b3-b2 | Synthesizer program: V1-V0 |
-||| b1-b0 | Synthesizer program: R1-R0 (on low band, X0 extender enable instead of R0) |
-| 0x03 | 3 | | TX synthesizer programming bits |
-| 0x03 || b7-b6 | Synthesizer program: B1-B0 |
-||| b5-b0 | Synthesizer program: A5-A0 |
-| 0x04 || b7-b0 | Synthesizer program: B9-B2 |
-| 0x05 || b7 | ? |
-||| b6 | ? |
-||| b5-b4 | Synthesizer program: C1-C0 |
-||| b3-b2 | Synthesizer program: V1-V0 |
-||| b1-b0 | Synthesizer program: R1-R0 (on low band, X0 extender enable instead of R0) |
-| 0x06 | 1 | | Index into PL table for Rx/Tx tone/code |
-| 0x07 |   | b7 | 1 = PTT NOT allowed |
-| 0x07 | 1 | b6 - b0 | Tx timeout timer<br>0: None, otherwise timeout in 5 second increments |
-| 0x08 | 1 | b7  | 1: MPL for Rx tone/code |
-| 0x08 |   | b6 | ??? |
-| 0x08 |   | b5 | ??? |
-| 0x08 |   | b3-b4 | Talkback scan 0: Off, 1: not used, 2: On, 3: Operator select |
-| 0x08 |   | b2 | Scan Type 0: Carrier squelch, 1: Coded |
-| 0x08 |   | b0-b1 | Scanning 0: Off, 1: not used, 2: On, 3: Operator select |
-| 0x09 | 1 | b7  | 1: MPL for Rx tone/code |
-| 0x09 |  | b6  | 1: MPL for Tx tone/code |
-| 0x09 |  | b5  | ??? |
-| 0x09 |  | b4  | ??? |
-| 0x09 |  | b3  | 1: reverse burst enabled |
-| 0x09 |  | b2  | ??? |
-| 0x09 |  | b1-b0  | UnMute type 0: STD/STD, 1: not used 2: AND/STD, 3: AND/OR |
-| 0x0a | 1 | b7 | ??? |
-| 0x0a |   | b6 | ??? |
-| 0x0a |   | b5 | ??? |
-| 0x0a |   | b4 | 1: extender on (lowband only) ??|
-| 0x0a |   | b3 | ??? |
-| 0x0a |   | b2 | ??? |
-| 0x0a |   | b1 | ??? |
-| 0x0a |   | b0 | ??? |
-| 0x0b | 1 | | Priorty 1 scan mode |
-| 0x0c | 1 | | Priorty 2 scan mode |
-| 0x0d | 3 | | talk around TX synthesizer programming bits|
-| 0x10 | 8 | | Non priority (NP) scan list bit map |
-
+| 0x00 | 3 |       | RX synthesizer programming bits |
+|      |   | b7-b6 | Synthesizer program: B1-B0 |
+|      |   | b5-b0 | Synthesizer program: A5-A0 |
+| 0x01 |   | b7-b0 | Synthesizer program: B9-B2 |
+| 0x02 |   | b7    | ? |
+|      |   | b6    | MPU crystal frequency shift |
+|      |   | b5-b4 | Synthesizer program: C1-C0 |
+|      |   | b3-b2 | Synthesizer program: V1-V0 |
+|      |   | b1-b0 | Synthesizer program: R1-R0 (on low band, X0 extender enable instead of R0) |
+| 0x03 | 3 |       | TX synthesizer programming bits |
+|      |   | b7-b6 | Synthesizer program: B1-B0 |
+|      |   | b5-b0 | Synthesizer program: A5-A0 |
+| 0x04 |   | b7-b0 | Synthesizer program: B9-B2 |
+| 0x05 |   | b7    | ? |
+|      |   | b6    | ? |
+|      |   | b5-b4 | Synthesizer program: C1-C0 |
+|      |   | b3-b2 | Synthesizer program: V1-V0 |
+|      |   | b1-b0 | Synthesizer program: R1-R0 (on low band, X0 extender enable instead of R0) |
+| 0x06 | 1 |       | Index into PL table for Rx/Tx tone/code |
+| 0x07 |   | b7    | 1 = PTT NOT allowed |
+| 0x07 | 1 | b6-b0 | Tx timeout timer<br>0: None, otherwise timeout in 5 second increments |
+| 0x08 | 1 | b7    | 1=MPL for Rx tone/code |
+| 0x08 |   | b6    | ??? |
+| 0x08 |   | b5    | ??? |
+| 0x08 |   | b4-b3 | Talkback scan 00=Off, 01=not used, 10=On, 11=Operator select |
+| 0x08 |   | b2    | Scan Type 0=Carrier squelch, 1=Coded |
+| 0x08 |   | b1-b0 | Scanning 0=Off, 01=not used, 10=On, 11=Operator select |
+| 0x09 | 1 | b7    | 1=MPL for Rx tone/code |
+| 0x09 |   | b6    | 1=MPL for Tx tone/code |
+| 0x09 |   | b5    | ??? |
+| 0x09 |   | b4    | ??? |
+| 0x09 |   | b3    | 1=reverse burst enabled |
+| 0x09 |   | b2    | ??? |
+| 0x09 |   | b1-b0 | Mute/unmute type 00=STD/STD, 01=not used, 10=AND/STD, 11=AND/OR |
+| 0x0a | 1 | b7    | ??? |
+| 0x0a |   | b6    | ??? |
+| 0x0a |   | b5    | ??? |
+| 0x0a |   | b4    | 1=extender on (lowband only) ??|
+| 0x0a |   | b3    | ??? |
+| 0x0a |   | b2    | ??? |
+| 0x0a |   | b1    | ??? |
+| 0x0a |   | b0    | ??? |
+| 0x0b | 1 |       | Priority 1 scan mode |
+| 0x0c | 1 |       | Priority 2 scan mode |
+| 0x0d | 3 |       | talk around TX synthesizer programming bits (like 0x00-0x03?) |
+| 0x10 | 8 |       | Non priority (NP) scan list bit map |
 
 ## Synthesizer programming bits
 
