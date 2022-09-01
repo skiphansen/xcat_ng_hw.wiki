@@ -103,6 +103,25 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x6E | 1 || PTTidGroupNo | Group number for ptt id / emergency alert |
 | 0x6F | 2 || PTTidUnitID | Unit ID for ptt id / emergency alert |
 | ... |||||
+| 0x83 | 1 | b7 || |
+| | | b6 || |
+| | | b5 || |
+| | | b4 || 1=Extender On |
+| | | b3 || |
+| | | b2 || |
+| | | b1 || |
+| | | b0 || |
+| ... |||||
+| 0x86 | 1 | b7 || |
+| | | b7 || 1=configuration mode active (set by ENTBUT, cleared by EXTBUT)|
+| | | b6 || |
+| | | b5 || |
+| | | b4 || |
+| | | b3 || |
+| | | b2 || |
+| | | b1 || |
+| | | b0 || used for something |
+
 | 0x100 | varies ||| Start of Mode table |
 | 0x700<br>0x1e00 | ? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
 
@@ -129,7 +148,7 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x06 | 1 | | Index into PL table for Rx/Tx tone/code |
 | 0x07 |   | b7 | 1 = PTT NOT allowed |
 | 0x07 | 1 | b6 - b0 | Tx timeout timer<br>0: None, otherwise timeout in 5 second increments |
-| 0x08 | 1 | b7 |??? |
+| 0x08 | 1 | b7  | 1: MPL for Rx tone/code |
 | 0x08 |   | b6 | ??? |
 | 0x08 |   | b5 | ??? |
 | 0x08 |   | b3-b4 | Talkback scan 0: Off, 1: not used, 2: On, 3: Operator select |
@@ -142,7 +161,14 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x09 |  | b3  | 1: reverse burst enabled |
 | 0x09 |  | b2  | ??? |
 | 0x09 |  | b1-b0  | UnMute type 0: STD/STD, 1: not used 2: AND/STD, 3: AND/OR |
-| 0x0a | 1 | | lowband bit 0x10 = extender on/off related |
+| 0x0a | 1 | b7 | ??? |
+| 0x0a |   | b6 | ??? |
+| 0x0a |   | b5 | ??? |
+| 0x0a |   | b4 | 1: extender on (lowband only) ??|
+| 0x0a |   | b3 | ??? |
+| 0x0a |   | b2 | ??? |
+| 0x0a |   | b1 | ??? |
+| 0x0a |   | b0 | ??? |
 | 0x0b | 1 | | Priorty 1 scan mode |
 | 0x0c | 1 | | Priorty 2 scan mode |
 | 0x0d | 3 | | talk around TX synthesizer programming bits|
