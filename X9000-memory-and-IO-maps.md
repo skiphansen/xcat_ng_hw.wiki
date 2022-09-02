@@ -55,7 +55,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x02 | 2 |       | Checksum        | Simple 16 bit checksum of plug contents of 16 bit words from 0004-end |
 | ... |||||
 | 0x07 | 1 |       | SB9600_Adr      | Radio's address on SB9600 bus (usually 1) |
-| 0x08 | 1 |       | NumModes        | Number of active modes |
+| 0x08 | 1 |       | NumModes        | Number of active user modes |
 | 0x09 | 1 |       | ModeTblEntryLen | The number of bytes in a single mode in the mode table -- this is 24 (0x18) in all known examples |
 | 0x0A | 1 | b3-b0 | MinAlertVol     | Minimum alert volume level (prevents turning beeps down too far?) |
 | 0x0B | 1 | b2-b0 | DefSquelch      | Default squelch setting, values 0-4 |
