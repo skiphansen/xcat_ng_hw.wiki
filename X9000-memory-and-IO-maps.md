@@ -125,6 +125,10 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x7c | 1 | b7-b4 |                 | DTMF unit horn duration, 2 sec to 58 sec in steps of 4 sec, or infinite<br>0=infinite, 1=2, f=58 |
 |      |   | b3-b0 |                 | DTMF unit lights duration, 16 sec to 240 sec in steps of 16 sec, or infinite<br>0=infinite, 1=16, f=240 |
 | ... |||||
+| 0xa0 | 1 | b5-b0 |                 | Single-tone frequency generator - duration, 100s of ms, 200ms to 6300ms |
+| 0xa1 | 14 |      |                 | Single tone frequency generator - tone frequencies ST1-ST16<br>Frequency is represented as an integer <a1>, and the resulting tone is `900 + (25 * ((<a1> - 2) / 2)`<br>The low order bit of each of these 14 bytes is reserved to hold the patterns for ST8 and ST16; the rest of the tone entries have most of a byte to themselves. |
+| 0xaf | 1 | b7    |                 | 1=Single tone frequency generator - Suppress alert tone during tone TX |
+| ... |||||
 | 0x100 | varies ||| Start of Mode table |
 | 0x700<br>0x1e00 | ? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
 
