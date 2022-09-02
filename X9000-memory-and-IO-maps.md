@@ -45,6 +45,18 @@ incomplete, and of course may contain errors.
 | 6 | 0x40 | out? | Alert Tone |
 | 7 | 0x80 | out | Preamp Data |
 
+## Port 5 bits
+| Bit | Mask | | Function |
+| --- | --- | --- | --- |
+| 0 | 0x01 | in | /Sync (from P601.9) |
+| 1 | 0x02 | out | PTT |
+| 2 | 0x04 | ? | to CR515, CR516, JU505 (something to do with trunking ??)|
+| 3 | 0x08 | in | Connected to VCC |
+| 4 | 0x10 | in | /Test |
+| 5 | 0x20 | in | Squelch decision |
+| 6 | 0x40 | in | Channel activity |
+| 7 | 0x80 | in | Detected PL |
+
 ## Code Plug layout
 
 I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to edit tonight. /drb
