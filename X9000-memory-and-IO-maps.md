@@ -34,6 +34,7 @@ incomplete, and of course may contain errors.
 | 7 | 0x80 | Mic Mute (inverted) |
 
 ## Port 2 bits
+
 | Bit | Mask | | Function |
 | --- | --- | --- | --- |
 | 0 | 0x01 | in | Busy In |
@@ -46,6 +47,7 @@ incomplete, and of course may contain errors.
 | 7 | 0x80 | out | Preamp Data |
 
 ## Port 5 bits
+
 | Bit | Mask | | Function |
 | --- | --- | --- | --- |
 | 0 | 0x01 | in | /Sync (from P601.9) |
@@ -56,6 +58,19 @@ incomplete, and of course may contain errors.
 | 5 | 0x20 | in | Squelch decision |
 | 6 | 0x40 | in | Channel activity |
 | 7 | 0x80 | in | Detected PL |
+
+## Port 6 bits
+
+| Bit | Mask | Dir | Function |
+| --- | --- | --- | --- |
+| 0 | 0x01 | out | Audio /Mute |
+| 1 | 0x02 | out | Detector /Mute |
+| 2 | 0x04 | out | PA Enable |
+| 3 | 0x08 | out | K9.4 Enable |
+| 4 | 0x10 | out | PL Bit 0 |
+| 5 | 0x20 | out | PL Bit 1 |
+| 6 | 0x40 | out | PL Bit 2 |
+| 7 | 0x80 | out | PL Bit 3 |
 
 ## Code Plug layout
 
