@@ -87,9 +87,13 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x0A | 1 | b3-b0 | MinAlertVol     | Minimum alert volume level (prevents turning beeps down too far?) |
 | 0x0B | 1 | b2-b0 | DefSquelch      | Default squelch setting, values 0-4 |
 | ... |||||
+| 0x0C | 1 | b3     | | |
+| | | b2     | | |
+| | | b1     | | |
+| | | b0     | | |
 | 0x0D | 1 |       | BandBM          | Bit mapped variable encoding the radio band (see below) |
 | 0x0E | 1 |       | HomeMode        | Home mode |
-| 0x0f | 1 |       |                 | Total user+option modes configured in system setup (may be less than in offset 0x08) |
+| 0x0f | 1 |       | TotalModes      | Number user modes + number of option modes|
 | ... |||||
 | 0x14 | 2 |       |                 | Usually 0xC020 |
 | ... |||||
@@ -157,7 +161,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0xaf | 1 | b7    |                 | 1=Single tone frequency generator - Suppress alert tone during tone TX |
 | ... |||||
 | 0x100 | varies ||| Start of Mode table |
-| 0x700<br>0x1e00 | ? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
+| 0x700<br>0x1e00 | 512 | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
 
 ## Mode table
 
