@@ -50,9 +50,9 @@ incomplete, and of course may contain errors.
 
 | Bit | Mask | | Function |
 | --- | --- | --- | --- |
-| 0 | 0x01 | in | /Sync (from P601.9) |
-| 1 | 0x02 | out | PTT |
-| 2 | 0x04 | ? | to CR515, CR516, JU505 (MPU P5-2/pin 19 is normally connect to J301/15 (Spare); in trunking applications, J301/15 is instead connected to MPU P6-2/pin 27 (PA Enable)) |
+| 0 | 0x01 | in | /Sync from synthesizer low at "appropriate time to send new programming information" 
+| 1 | 0x02 | in | PTT |
+| 2 | 0x04 | out | to CR515, CR516, JU505 (MPU P5-2/pin 19 is normally connect to J301/15 (Spare); in trunking applications, J301/15 is instead connected to MPU P6-2/pin 27 (PA Enable)) |
 | 3 | 0x08 | in | Connected to VCC |
 | 4 | 0x10 | in | /Test |
 | 5 | 0x20 | in | Squelch decision |
