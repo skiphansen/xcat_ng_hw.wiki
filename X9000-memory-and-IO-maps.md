@@ -66,7 +66,7 @@ incomplete, and of course may contain errors.
 | 0 | 0x01 | out | Audio /Mute |
 | 1 | 0x02 | out | Detector /Mute |
 | 2 | 0x04 | out | PA Enable |
-| 3 | 0x08 | out | K9.4 Enable |
+| 3 | 0x08 | out | K9.4 Enable (antenna tx/rx relay control, preamp disable) |
 | 4 | 0x10 | out | PL Bit 0 |
 | 5 | 0x20 | out | PL Bit 1 |
 | 6 | 0x40 | out | PL Bit 2 |
