@@ -65,8 +65,8 @@ incomplete, and of course may contain errors.
 | --- | --- | --- | --- |
 | 0 | 0x01 | out | Audio /Mute |
 | 1 | 0x02 | out | Detector /Mute |
-| 2 | 0x04 | out | PA Enable |
-| 3 | 0x08 | out | K9.4 Enable (antenna tx/rx relay control, preamp disable) |
+| 2 | 0x04 | out | PA Enable<br>Note: PA enable is disabled in HW until the VCO locks. |
+| 3 | 0x08 | out | Keyed 9.4 V Enable (antenna tx/rx relay control, preamp disable)<br>To transmit this pin and PA enable must both be set. |
 | 4 | 0x10 | out | PL Bit 0 |
 | 5 | 0x20 | out | PL Bit 1 |
 | 6 | 0x40 | out | PL Bit 2 |
