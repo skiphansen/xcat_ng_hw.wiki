@@ -163,7 +163,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x100 | varies ||| Start of Mode table |
 | 0x700<br>0x1e00 | 240<br>??? | |PL_tbl|PL table, 2k EEPROM, 0x700 = 0x100 + (64 * ModeTblEntryLen)<br>PL table, 8k EEPROM, 0x1e00 = 0x100 + (309 * ModeTblEntryLen) |
 | 0x7f2<br>0x1ff2 | 10 |||Radio serial number, 2K EEPROM<br>Radio serial number, 8K EEPROM|
-| 0x7fc<br>ox1ffc | 2 ||| Two ASCII bytes "0 " observed.  Serial number printed on the radio does not have the "0", CP revision perhaps? |
+| 0x7fc<br>0x1ffc | 2 ||| Two ASCII bytes "0 " observed.  Serial number printed on the radio does not have the "0", CP revision perhaps? |
 
 ## Mode table
 
@@ -300,7 +300,7 @@ Example DPL codes
 
 | Start | Bytes | ||
 | --- | --- | --- | --- |
-| 0x0000 | 1 | | value 0x00 |
+| 0x0000 | 1 | | value 0x01 |
 | 0x0001 | 8192 | | binary Code Plug data |
 | 0x2001 | 1 | RadioRange | Radio range (see below) |
 
