@@ -204,7 +204,7 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x06 | 1 |       | Index into PL table for Rx/Tx tone/code |
 | 0x07 | 1 | b7    | 1 = PTT NOT allowed |
 |      |   | b6-b0 | Tx timeout timer<br>0=None, otherwise timeout in units of 5 seconds |
-| 0x08 | 1 | b7    | 1=MPL for Rx tone/code |
+| 0x08 | 1 | b7    | ??? |
 |      |   | b6    | ??? |
 |      |   | b5    | ??? |
 |      |   | b4-b3 | Talkback scan 00=Off, 01=not used, 10=On, 11=Operator select |
