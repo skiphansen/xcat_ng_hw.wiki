@@ -95,8 +95,7 @@ I have most of MDC-600 and some of MDC-1200 figured out, but ran out of time to 
 | 0x0E | 1 |       | HomeMode        | Home mode |
 | 0x0f | 1 |       | TotalModes      | NumUsrModes + number of option modes|
 | ... |||||
-| 0x14 | 2 |       |                 | Usually 0xC020 |
-| ... |||||
+| 0x14 | 4 |       |                 | 32 bit bitmap of messages to send at radio startup.  Usually 0xc0, 0x20, 0x00, 0x00.  See disassembly for details)
 | 0x18 | 2 |       | MPLDataPtr      | Offset in code plug where PL/MPL table begins -- observed to be 0700 in 2k, 1E00 in 8k plugs |
 | ... |||||
 | 0x?? | 1 |       | InitMode        | Number of the mode selected by the radio at startup; if 0, radio uses 1 |
