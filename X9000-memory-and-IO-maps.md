@@ -244,16 +244,6 @@ Very detailed information on this can be found here: http://www.onfreq.com/synto
 
 Remember this information is for the Syntor X, not the X9000 but the RF circuitry is the same.  Only the way the calculated bits are packed into the code plug is different for the X9000.
 
-| Offset | Bits | Description |
-| --- | --- | --- |
-| 0 | b7-b6 | LS 2 bits of B |
-|   | b5-b0 | A |
-| 1 | b7-b0 | MS 8 bits of B |
-| 2 | b7-b6 | V |
-|   | b5-b4 | S |
-|   | b3-b2 | C |
-|   | b1-b0 | R - reference frequency 01: 6.25 KHz, 10: 4.1666 Khz, 11: 5 Khz |
-
 ## PL/MPL table
 
 The PL/MPL table consists of ?? 4 byte entries. The first 2 bytes are for the receiver, the last 2 bytes are for the transmitter.
