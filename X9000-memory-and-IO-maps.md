@@ -208,7 +208,7 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 |      |   | b5    | ??? |
 |      |   | b4-b3 | Talkback scan 00=Off, 01=not used, 10=On, 11=Operator select |
 |      |   | b2    | Scan Type 0=Carrier squelch, 1=Coded |
-|      |   | b1-b0 | Scanning 0=Off, 01=not used, 10=On, 11=Operator select |
+|      |   | b1-b0 | Scanning 00=Off, 01=Operator select, 10=On, 11=not used |
 | 0x09 | 1 | b7    | 1=MPL for Rx tone/code |
 |      |   | b6    | 1=MPL for Tx tone/code |
 |      |   | b5    | ??? |
