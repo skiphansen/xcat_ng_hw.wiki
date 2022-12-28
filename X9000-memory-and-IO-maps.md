@@ -203,9 +203,9 @@ The standard 24 byte entry supports a non priority scan list with up to 64 modes
 | 0x06 | 1 |       | Index into PL table for Rx/Tx tone/code |
 | 0x07 | 1 | b7    | 1 = PTT NOT allowed |
 |      |   | b6-b0 | Tx timeout timer<br>0=None, otherwise timeout in units of 5 seconds |
-| 0x08 | 1 | b7    | ??? |
-|      |   | b6    | ??? |
-|      |   | b5    | ??? |
+| 0x08 | 1 | b7    | 1 = Operator select non priority scan channels |
+|      |   | b6    | 1 = Operator select priority 1 scan channel |
+|      |   | b5    | 1 = Operator select priority 2 scan channel |
 |      |   | b4-b3 | Talkback scan 00=Off, 01=not used, 10=On, 11=Operator select |
 |      |   | b2    | Scan Type 0=Carrier squelch, 1=Coded |
 |      |   | b1-b0 | Scanning 00=Off, 01=Operator select, 10=On, 11=not used |
@@ -309,3 +309,4 @@ Example DPL codes
 |0xa|0x14|482-500|
 |0xb|0x14|494-512|
 |0xc|0x14|806-870|
+
